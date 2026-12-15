@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
-
-const BASE_URL = 'https://designbyramon.com.br'
+import { SITE_URL as BASE_URL, OG_IMAGE } from '@/lib/seo'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -20,20 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Design by Ramon',
     title: 'Design by Ramon · Identidade Visual Estratégica',
     description: 'Identidade visual completa com estratégia de marca, sistema visual e brand book. Para negócios que querem parar de competir por preço.',
-    images: [
-      {
-        url: '/img/hero-ramon.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Ramon Oliveira — Designer de Marca',
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Design by Ramon · Identidade Visual Estratégica',
     description: 'Identidade visual completa com estratégia de marca, sistema visual e brand book.',
-    images: ['/img/hero-ramon.jpg'],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -42,9 +34,6 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
     },
-  },
-  alternates: {
-    canonical: BASE_URL,
   },
 }
 

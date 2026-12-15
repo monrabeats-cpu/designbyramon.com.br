@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Sobre · Ramon Oliveira · Designer de Marca',
+export const metadata: Metadata = pageMetadata({
+  title: 'Sobre Ramon Oliveira · Designer de Marca',
   description: 'Ramon Oliveira chegou no design por acaso e ficou porque viu que toda marca tem potencial quando bem trabalhada. Designer de marca em Angra dos Reis.',
-}
+  path: '/sobre',
+})
 
 export default function SobrePage() {
   return (

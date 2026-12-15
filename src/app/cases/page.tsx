@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Cases · Design by Ramon · Estudos de Caso',
+export const metadata: Metadata = pageMetadata({
+  title: 'Cases · Estudos de Caso',
   description: 'Estudos de caso completos de branding e identidade visual. Veja o processo, a estratégia e os resultados de cada projeto.',
-}
+  path: '/cases',
+})
 
 const cases = [
   {

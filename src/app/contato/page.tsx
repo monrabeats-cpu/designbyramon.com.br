@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Contato · Design by Ramon · Agende uma Conversa',
+export const metadata: Metadata = pageMetadata({
+  title: 'Contato · Agende uma Conversa',
   description: 'Vamos conversar sobre o seu projeto. Identidade visual estratégica para negócios que querem parar de competir por preço.',
-}
+  path: '/contato',
+})
 
 export default function ContatoPage() {
   return (

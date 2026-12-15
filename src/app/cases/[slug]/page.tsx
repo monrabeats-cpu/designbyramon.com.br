@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { pageMetadata } from '@/lib/seo'
 
 type NarrativeBlock =
   | { type: 'context' | 'insight' | 'decision' | 'result'; label: string; text: string }
@@ -83,7 +84,7 @@ const CASES: Record<string, {
       '/img/g10-case-cores.jpg',
       '/img/g10-case-honeycomb.jpg',
       '/img/g10-case-garrafa.jpg',
-      '/img/g10-sinalizacao.png',
+      '/img/g10-sinalizacao.jpg',
       '/img/g10-case-social.jpg',
       '/img/g10-brandbook.jpg',
     ],
@@ -176,10 +177,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const c = CASES[slug]
   if (!c) return {}
-  return {
-    title: `${c.client} · Cases · Design by Ramon`,
+  return pageMetadata({
+    title: `${c.client} · Cases`,
     description: c.description,
-  }
+    path: `/cases/${slug}`,
+  })
 }
 
 const labelColors: Record<string, string> = {

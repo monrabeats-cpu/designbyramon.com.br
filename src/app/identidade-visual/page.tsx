@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Identidade Visual Completa · Design by Ramon · R$ 5.000',
+export const metadata: Metadata = pageMetadata({
+  title: 'Identidade Visual Completa · R$ 5.000',
   description: 'Estratégia de marca, sistema visual e brand book. Para negócios que querem parar de competir por preço e transmitir valor real.',
-}
+  path: '/identidade-visual',
+})
 
 const INCLUDES = [
   {
