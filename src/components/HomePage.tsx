@@ -26,7 +26,7 @@ const LB_CASES: Record<string, { name: string; imgs: string[] }> = {
       '/img/g10-case-cores.jpg',
       '/img/g10-case-honeycomb.jpg',
       '/img/g10-case-garrafa.jpg',
-      '/img/g10-sinalizacao.png',
+      '/img/g10-sinalizacao.jpg',
       '/img/g10-case-social.jpg',
       '/img/g10-brandbook.jpg',
     ],
@@ -244,6 +244,16 @@ export default function HomePage() {
     return () => slideTimersRef.current.forEach(t => clearInterval(t))
   }, [])
 
+  const lbGo = (dir: number) => {
+    if (!lbState) return
+    const imgs = LB_CASES[lbState.key].imgs
+    setLbFade(true)
+    setTimeout(() => {
+      setLbState(prev => prev ? { ...prev, idx: (prev.idx + dir + imgs.length) % imgs.length } : null)
+      setLbFade(false)
+    }, 200)
+  }
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -263,16 +273,6 @@ export default function HomePage() {
   useEffect(() => {
     document.body.style.overflow = (modalOpen || mobileMenuOpen || lbState) ? 'hidden' : ''
   }, [modalOpen, mobileMenuOpen, lbState])
-
-  const lbGo = (dir: number) => {
-    if (!lbState) return
-    const imgs = LB_CASES[lbState.key].imgs
-    setLbFade(true)
-    setTimeout(() => {
-      setLbState(prev => prev ? { ...prev, idx: (prev.idx + dir + imgs.length) % imgs.length } : null)
-      setLbFade(false)
-    }, 200)
-  }
 
   const lbTouchXRef = useRef(0)
 
@@ -349,7 +349,7 @@ export default function HomePage() {
     {
       num: '02', title: 'Sistema Visual',
       body: 'Logo, paleta, tipografia e elementos gráficos que formam uma identidade coesa. Uma linguagem visual que funciona do cartão ao outdoor, do post ao site.',
-      imgs: ['/img/thais-sistema-visual.jpg', '/img/g10-sinalizacao.png', '/img/toof-cracha.jpg', '/img/greencoast-uniforme.jpg'],
+      imgs: ['/img/thais-sistema-visual.jpg', '/img/g10-sinalizacao.jpg', '/img/toof-cracha.jpg', '/img/greencoast-uniforme.jpg'],
       alts: ['Thais Favilla · Sistema Visual', 'G10 Academia · Sistema Visual', 'TOOF Challenge Day · Sistema Visual', 'Green Coast Tour · Sistema Visual'],
     },
     {
