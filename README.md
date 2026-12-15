@@ -19,9 +19,10 @@ O site existe para **pré-vender valor antes da conversa**: substitui a proposta
 | Estilo | CSS global em `src/app/globals.css` |
 | Tipografia | GFS Didot (Google Fonts) + Helvetica Neue (sistema) |
 | Formulário | Formspree → redirect para WhatsApp |
+| Lint | ESLint 9 (flat config) + `eslint-config-next` |
 | Hospedagem | Vercel (build estático) |
 
-> Tailwind v4 e PostCSS estão instalados, mas **não são usados**: o `globals.css` não importa o Tailwind. A escolha foi preservar o CSS original sem reescrever classes.
+> Não usamos Tailwind: o CSS original foi preservado integralmente em `globals.css`.
 
 ---
 
@@ -30,7 +31,7 @@ O site existe para **pré-vender valor antes da conversa**: substitui a proposta
 Requisitos: Node.js 20+ (testado em 22) e npm.
 
 ```bash
-npm install
+npm ci
 ```
 
 ```bash
@@ -47,6 +48,12 @@ npm run build
 
 ```bash
 npm run start
+```
+
+Lint (deve passar sem erros antes de cada commit):
+
+```bash
+npm run lint
 ```
 
 ---
@@ -90,12 +97,13 @@ src/
   components/
     HomePage.tsx               # 'use client' — toda a interatividade da home
     LogoSVG.tsx                # Logotipo em SVG (R azul)
+  lib/
+    seo.ts                     # pageMetadata(): título, canonical e Open Graph por página
 public/
-  img/                         # 53 imagens (hero, portfólio, cases) — ~27 MB
+  img/                         # Imagens do site (~8 MB) + og-image.jpg
   robots.txt
   sitemap.xml
-index.html                     # Versão original monolítica (legado, não é servida)
-img/                           # Cópia legada das imagens (ignorada no .gitignore)
+eslint.config.mjs              # Configuração do ESLint
 CONTENT.md                     # Tom de voz, narrativas dos cases, preços, conteúdo pendente
 ROADMAP.md                     # Status, próximos passos e decisões técnicas
 vercel.json                    # Headers de segurança
@@ -158,8 +166,8 @@ Ao mudar preços, atualize também: `priceRange` e `OfferCatalog` no JSON-LD (`l
 ## SEO
 
 - `metadataBase` e template de título `%s · Design by Ramon` em `layout.tsx`
-- Metadata própria por página (`title` e `description`)
-- Open Graph e Twitter Card com `/img/hero-ramon.jpg`
+- Cada página usa `pageMetadata()` (`src/lib/seo.ts`), que gera título, description, **canonical próprio** e Open Graph/Twitter com a URL da página. O título passado **não** deve conter "Design by Ramon": o template já adiciona.
+- Imagem de compartilhamento: `/img/og-image.jpg` (1200×630, JPEG)
 - JSON-LD com `Person` + `LocalBusiness` + `OfferCatalog`
 - `robots.txt` e `sitemap.xml` estáticos em `public/` (9 URLs)
 
@@ -175,13 +183,13 @@ Ao mudar preços, atualize também: `priceRange` e `OfferCatalog` no JSON-LD (`l
 ## Como atualizar
 
 **Adicionar um case**
-1. Suba as imagens em `public/img/` seguindo o padrão `cliente-case-descricao.jpg`.
+1. Suba as imagens em `public/img/` seguindo o padrão `cliente-case-descricao.jpg`. Exporte em JPEG, até 2000 px no lado maior, qualidade ~82 (alvo: menos de 400 KB por imagem).
 2. Adicione uma entrada no objeto `CASES` em `src/app/cases/[slug]/page.tsx`. A primeira imagem do array vira a capa.
 3. Inclua o card no array `cases` em `src/app/cases/page.tsx` e, se for para a home, em `LB_CASES` no `HomePage.tsx`.
 4. Adicione a URL em `public/sitemap.xml`.
 
 **Trocar a foto do hero**
-Substitua `public/img/hero-ramon.jpg` (usada no hero, no `/sobre` e no Open Graph).
+Substitua `public/img/hero-ramon.jpg` (usada no hero e no `/sobre`). Se mudar a foto, gere uma nova `og-image.jpg` em 1200×630.
 
 **Mudar contatos**
 WhatsApp e Instagram aparecem em `HomePage.tsx`, `contato`, `sobre`, `identidade-visual` e no JSON-LD de `layout.tsx`. Busque por `5524993127696` e `designbyramon`.
@@ -194,15 +202,6 @@ Hospedado na Vercel, com a branch `main` como produção. O build é 100% estát
 
 ---
 
-## Pendências conhecidas
-
-| Item | Detalhe |
-|---|---|
-| `npm run lint` não roda | Falta `eslint.config.mjs` (ESLint 9 usa flat config) |
-| Título duplicado | Páginas internas já incluem "· Design by Ramon" e o template adiciona de novo |
-| Imagem Open Graph | `hero-ramon.jpg` é um PNG retrato 896×1200, declarado como 1200×630 |
-| Peso das imagens | `public/img` tem ~27 MB; `g10-sinalizacao.png` sozinha tem 4,6 MB |
-| Sem `package-lock.json` | Versões de dependência não ficam travadas entre instalações |
-| Arquivos legados | `index.html` (1,8 MB) e `img/` seguem versionados, mas não são usados |
+## Pendências
 
 Conteúdo pendente (depoimentos, foto editorial) e próximos passos estão no [`ROADMAP.md`](./ROADMAP.md). Tom de voz e narrativas dos cases, no [`CONTENT.md`](./CONTENT.md).

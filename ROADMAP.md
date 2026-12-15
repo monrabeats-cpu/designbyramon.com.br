@@ -9,8 +9,8 @@
 
 **Branch de desenvolvimento:** `claude/great-brown-v8d7au` → mergeado em `main`  
 **Stack:** Next.js 16 · React 19 · TypeScript · CSS global (sem Tailwind) · Vercel  
-**Build:** ✅ 11 páginas estáticas, 0 erros  
-**Última atualização:** 2026-06-24
+**Build:** ✅ 11 páginas estáticas, 0 erros · Lint ✅  
+**Última atualização:** 2026-12-15
 
 ---
 
@@ -20,10 +20,12 @@
 - [x] Migração completa de `index.html` monolítico (1.79MB) para Next.js App Router
 - [x] Roteamento multi-página: `/`, `/sobre`, `/identidade-visual`, `/cases`, `/cases/[slug]`, `/contato`
 - [x] CSS preservado integralmente (variáveis, animações, responsivo, breakpoints)
-- [x] 53 imagens em `/public/img/`
+- [x] Imagens em `/public/img/` otimizadas (26 MB → ~8 MB, JPEG q82)
 - [x] Hero image extraída do base64 e servida via Next.js
 - [x] `LogoSVG.tsx` — componente reutilizável
 - [x] Headers de segurança em `vercel.json`
+- [x] ESLint 9 com flat config (`eslint.config.mjs`) e `package-lock.json` versionado
+- [x] Removidos legados: `index.html` monolítico, pasta `img/` duplicada e Tailwind não utilizado
 
 ### Página Principal (`/`)
 - [x] Loader animado com barra de progresso
@@ -55,9 +57,10 @@
 ### SEO
 - [x] `robots.txt`
 - [x] `sitemap.xml` — 9 URLs com prioridades
-- [x] Open Graph + Twitter Card com `hero-ramon.jpg`
+- [x] Open Graph + Twitter Card com `og-image.jpg` dedicada (1200×630)
 - [x] JSON-LD schema: Person + LocalBusiness com OfferCatalog
-- [x] Meta descriptions e title template por página
+- [x] Meta descriptions e title template por página (sem duplicar a marca)
+- [x] Canonical e `og:url` próprios por página via `src/lib/seo.ts`
 
 ---
 
@@ -75,7 +78,7 @@
 #### 2. Foto editorial
 - [ ] Foto de Ramon em ambiente profissional/autoral
 - [ ] Substituir `/img/hero-ramon.jpg` no hero e no `/sobre`
-- [ ] Gerar nova imagem Open Graph 1200×630px
+- [ ] Regerar `/img/og-image.jpg` (1200×630) com a nova foto
 - **Quem:** Ramon providencia sessão fotográfica
 
 ---
@@ -115,7 +118,7 @@
 |---|---|
 | CSS global em vez de Tailwind | Preservar fidelidade ao design original sem reescrever classes |
 | `'use client'` em `HomePage.tsx` | Toda interatividade (loader, lightbox, scroll, modal) requer DOM/browser APIs |
-| `<img>` nativo em vez de `next/image` | Evitar layout shift nos casos com dimensões variáveis; imagens já otimizadas |
+| `<img>` nativo em vez de `next/image` | Evitar layout shift nos casos com dimensões variáveis; imagens otimizadas na origem (JPEG q82, até 2000 px) |
 | Formspree como backend do formulário | Zero infraestrutura, suficiente para o volume atual |
 | Rate limiting client-side no modal | Proteção básica contra spam sem precisar de backend |
 | `generateStaticParams` para cases | Build estático, zero custo de servidor, Vercel Edge |
@@ -127,7 +130,7 @@
 ```
 src/
   app/
-    layout.tsx          # RootLayout — metadata, Open Graph, JSON-LD, Google Fonts
+    layout.tsx          # RootLayout — metadata padrão, Open Graph, JSON-LD
     page.tsx            # Wrapper → <HomePage />
     globals.css         # Todo o CSS (variáveis, componentes, responsive)
     sobre/page.tsx      # Trajetória, filosofia, diferenciais
@@ -139,9 +142,11 @@ src/
   components/
     HomePage.tsx        # Componente 'use client' — toda a homepage
     LogoSVG.tsx         # SVG do logotipo como componente React
+  lib/
+    seo.ts              # pageMetadata(): título, canonical e Open Graph por página
 
 public/
-  img/                  # 53 imagens (portfolio, cases, hero)
+  img/                  # Imagens do site (~8 MB) + og-image.jpg
   robots.txt
   sitemap.xml
 ```
